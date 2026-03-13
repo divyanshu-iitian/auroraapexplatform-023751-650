@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aurora-apex-platform
+  labels:
+    app: aurora-apex-platform
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aurora-apex-platform
+  template:
+    metadata:
+      labels:
+        app: aurora-apex-platform
+    spec:
+      containers:
+        - name: aurora-apex-platform
+          image: your-docker-image:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DATABASE_URL
+              value: "postgres://user:password@db:5432/aurora_apex_platform"
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-apex-platform-secret
+                  key: api-key
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20

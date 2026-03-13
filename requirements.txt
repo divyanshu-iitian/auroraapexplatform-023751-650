@@ -1,0 +1,12 @@
+# requirements.txt
+Flask==2.0.1
+FastAPI==0.68.1
+SQLAlchemy==1.4.23
+PyTorch==1.9.0
+transformers==4.6.1
+pydantic==1.8.2
+requests==2.26.0
+docker==5.0.0
+kubernetes==19.18.0
+PyYAML==5.4.1
+pytest==6.2.5
